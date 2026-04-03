@@ -1,0 +1,105 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"11 ./i2c.h
+[; ;./i2c.h: 11: void i2c_start(void);
+[v _i2c_start `(v ~T0 @X0 0 ef ]
+"14
+[; ;./i2c.h: 14: void i2c_write(unsigned char data);
+[v _i2c_write `(v ~T0 @X0 0 ef1`uc ]
+"13
+[; ;./i2c.h: 13: void i2c_stop(void);
+[v _i2c_stop `(v ~T0 @X0 0 ef ]
+"12
+[; ;./i2c.h: 12: void i2c_rep_start(void);
+[v _i2c_rep_start `(v ~T0 @X0 0 ef ]
+"15
+[; ;./i2c.h: 15: unsigned char i2c_read(void);
+[v _i2c_read `(uc ~T0 @X0 0 ef ]
+"11 external_eeprom.c
+[; ;external_eeprom.c: 11: void write_EEPROM(unsigned char address, unsigned char data)
+[v _write_EEPROM `(v ~T0 @X0 1 ef2`uc`uc ]
+"12
+[; ;external_eeprom.c: 12: {
+{
+[e :U _write_EEPROM ]
+"11
+[; ;external_eeprom.c: 11: void write_EEPROM(unsigned char address, unsigned char data)
+[v _address `uc ~T0 @X0 1 r1 ]
+[v _data `uc ~T0 @X0 1 r2 ]
+"12
+[; ;external_eeprom.c: 12: {
+[f ]
+"13
+[; ;external_eeprom.c: 13:     i2c_start();
+[e ( _i2c_start ..  ]
+"14
+[; ;external_eeprom.c: 14:     i2c_write(0xA0);
+[e ( _i2c_write (1 -> -> 160 `i `uc ]
+"15
+[; ;external_eeprom.c: 15:     i2c_write(address);
+[e ( _i2c_write (1 _address ]
+"16
+[; ;external_eeprom.c: 16:     i2c_write(data);
+[e ( _i2c_write (1 _data ]
+"17
+[; ;external_eeprom.c: 17:     i2c_stop();
+[e ( _i2c_stop ..  ]
+"18
+[; ;external_eeprom.c: 18:     for(unsigned int i = 3000; i--;);
+{
+[v _i `ui ~T0 @X0 1 a ]
+[e = _i -> -> 3000 `i `ui ]
+[e $U 5  ]
+[e :U 2 ]
+[e :U 5 ]
+[e $ != -- _i -> -> 1 `i `ui -> -> 0 `i `ui 2  ]
+[e :U 3 ]
+}
+"19
+[; ;external_eeprom.c: 19: }
+[e :UE 1 ]
+}
+"22
+[; ;external_eeprom.c: 22: unsigned char read_EEPROM(unsigned char address)
+[v _read_EEPROM `(uc ~T0 @X0 1 ef1`uc ]
+"23
+[; ;external_eeprom.c: 23: {
+{
+[e :U _read_EEPROM ]
+"22
+[; ;external_eeprom.c: 22: unsigned char read_EEPROM(unsigned char address)
+[v _address `uc ~T0 @X0 1 r1 ]
+"23
+[; ;external_eeprom.c: 23: {
+[f ]
+"24
+[; ;external_eeprom.c: 24:     unsigned char data;
+[v _data `uc ~T0 @X0 1 a ]
+"26
+[; ;external_eeprom.c: 26:     i2c_start();
+[e ( _i2c_start ..  ]
+"27
+[; ;external_eeprom.c: 27:     i2c_write(0xA0);
+[e ( _i2c_write (1 -> -> 160 `i `uc ]
+"28
+[; ;external_eeprom.c: 28:     i2c_write(address);
+[e ( _i2c_write (1 _address ]
+"29
+[; ;external_eeprom.c: 29:     i2c_rep_start();
+[e ( _i2c_rep_start ..  ]
+"30
+[; ;external_eeprom.c: 30:     i2c_write(0xA1);
+[e ( _i2c_write (1 -> -> 161 `i `uc ]
+"31
+[; ;external_eeprom.c: 31:     data = i2c_read();
+[e = _data ( _i2c_read ..  ]
+"32
+[; ;external_eeprom.c: 32:     i2c_stop();
+[e ( _i2c_stop ..  ]
+"33
+[; ;external_eeprom.c: 33:     return data;
+[e ) _data ]
+[e $UE 6  ]
+"34
+[; ;external_eeprom.c: 34: }
+[e :UE 6 ]
+}

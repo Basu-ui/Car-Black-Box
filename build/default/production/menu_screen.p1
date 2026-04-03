@@ -1,0 +1,909 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"47 ./clcd.h
+[; ;./clcd.h: 47: void clcd_print(const unsigned char *data, unsigned char addr);
+[v _clcd_print `(v ~T0 @X0 0 ef2`*Cuc`uc ]
+"15 menu_screen.c
+[; ;menu_screen.c: 15: extern int arrow, count;
+[v _count `i ~T0 @X0 0 e ]
+[v _arrow `i ~T0 @X0 0 e ]
+"18
+[; ;menu_screen.c: 18: extern unsigned char key;
+[v _key `uc ~T0 @X0 0 e ]
+"51 ./clcd.h
+[; ;./clcd.h: 51: void clcd_write(unsigned char bit_values, unsigned char control_bit);
+[v _clcd_write `(v ~T0 @X0 0 ef2`uc`uc ]
+"14 menu_screen.c
+[; ;menu_screen.c: 14: extern int flag_event;
+[v _flag_event `i ~T0 @X0 0 e ]
+"21
+[; ;menu_screen.c: 21: extern int event_count;
+[v _event_count `i ~T0 @X0 0 e ]
+"14 ./external_eeprom.h
+[; ;./external_eeprom.h: 14: unsigned char read_EEPROM(unsigned char address1);
+[v _read_EEPROM `(uc ~T0 @X0 0 ef1`uc ]
+"19 menu_screen.c
+[; ;menu_screen.c: 19: extern unsigned char addrs;
+[v _addrs `uc ~T0 @X0 0 e ]
+"236
+[; ;menu_screen.c: 236:         puts("No logs to be downloaded\n\r");
+[v _puts `(i ~T0 @X0 0 e? ]
+[v F37 `uc ~T0 @X0 -> 17 `i t ]
+"16 menu_screen.c
+[; ;menu_screen.c: 16: unsigned char log[10][17];
+[v _log `F37 ~T0 @X0 -> 10 `i e ]
+"17
+[; ;menu_screen.c: 17: unsigned int current_log = 0, total_logs = 0, c = 0;
+[v _current_log `ui ~T0 @X0 1 e ]
+[i _current_log
+-> -> 0 `i `ui
+]
+[v _total_logs `ui ~T0 @X0 1 e ]
+[i _total_logs
+-> -> 0 `i `ui
+]
+[v _c `ui ~T0 @X0 1 e ]
+[i _c
+-> -> 0 `i `ui
+]
+"20
+[; ;menu_screen.c: 20: unsigned long int delay = 0;
+[v _delay `ul ~T0 @X0 1 e ]
+[i _delay
+-> -> -> 0 `i `l `ul
+]
+[v F46 `uc ~T0 @X0 -> 16 `i t ]
+"22
+[; ;menu_screen.c: 22: char menu_list[4][16] = {"View log       ","Clear log      ","Download log   ","SET TIME       "};
+[v _menu_list `F46 ~T0 @X0 -> 4 `i e ]
+[i _menu_list
+:U ..
+:U ..
+-> 86 `c
+-> 105 `c
+-> 101 `c
+-> 119 `c
+-> 32 `c
+-> 108 `c
+-> 111 `c
+-> 103 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 0 `c
+..
+:U ..
+-> 67 `c
+-> 108 `c
+-> 101 `c
+-> 97 `c
+-> 114 `c
+-> 32 `c
+-> 108 `c
+-> 111 `c
+-> 103 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 0 `c
+..
+:U ..
+-> 68 `c
+-> 111 `c
+-> 119 `c
+-> 110 `c
+-> 108 `c
+-> 111 `c
+-> 97 `c
+-> 100 `c
+-> 32 `c
+-> 108 `c
+-> 111 `c
+-> 103 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 0 `c
+..
+:U ..
+-> 83 `c
+-> 69 `c
+-> 84 `c
+-> 32 `c
+-> 84 `c
+-> 73 `c
+-> 77 `c
+-> 69 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 0 `c
+..
+..
+]
+"25
+[; ;menu_screen.c: 25: void display()
+[v _display `(v ~T0 @X0 1 ef ]
+"26
+[; ;menu_screen.c: 26: {
+{
+[e :U _display ]
+[f ]
+"27
+[; ;menu_screen.c: 27:     clcd_print(menu_list[count], (0x80 + (2)));
+[e ( _clcd_print (2 , -> &U *U + &U _menu_list * -> -> _count `ui `ux -> * -> # *U &U *U &U _menu_list `ui -> -> 16 `i `ui `ux `*Cuc -> + -> 128 `i -> 2 `i `uc ]
+"28
+[; ;menu_screen.c: 28:     clcd_print(menu_list[count+1], (0xC0 + (2)));
+[e ( _clcd_print (2 , -> &U *U + &U _menu_list * -> -> + _count -> 1 `i `ui `ux -> * -> # *U &U *U &U _menu_list `ui -> -> 16 `i `ui `ux `*Cuc -> + -> 192 `i -> 2 `i `uc ]
+"29
+[; ;menu_screen.c: 29:     if(arrow == 0)
+[e $ ! == _arrow -> 0 `i 2  ]
+"30
+[; ;menu_screen.c: 30:     {
+{
+"31
+[; ;menu_screen.c: 31:         clcd_print("->", (0x80 + (0)));
+[e ( _clcd_print (2 , :s 1C -> + -> 128 `i -> 0 `i `uc ]
+"32
+[; ;menu_screen.c: 32:         clcd_print("  ", (0xC0 + (0)));
+[e ( _clcd_print (2 , :s 2C -> + -> 192 `i -> 0 `i `uc ]
+"33
+[; ;menu_screen.c: 33:     }
+}
+[e $U 3  ]
+"34
+[; ;menu_screen.c: 34:     else
+[e :U 2 ]
+"35
+[; ;menu_screen.c: 35:     {
+{
+"36
+[; ;menu_screen.c: 36:         clcd_print("  ", (0x80 + (0)));
+[e ( _clcd_print (2 , :s 3C -> + -> 128 `i -> 0 `i `uc ]
+"37
+[; ;menu_screen.c: 37:         clcd_print("->", (0xC0 + (0)));
+[e ( _clcd_print (2 , :s 4C -> + -> 192 `i -> 0 `i `uc ]
+"38
+[; ;menu_screen.c: 38:     }
+}
+[e :U 3 ]
+"39
+[; ;menu_screen.c: 39: }
+[e :UE 1 ]
+}
+"42
+[; ;menu_screen.c: 42: void menu_screen()
+[v _menu_screen `(v ~T0 @X0 1 ef ]
+"43
+[; ;menu_screen.c: 43: {
+{
+[e :U _menu_screen ]
+[f ]
+"45
+[; ;menu_screen.c: 45:     if (key == 11)
+[e $ ! == -> _key `i -> 11 `i 5  ]
+"46
+[; ;menu_screen.c: 46:     {
+{
+"47
+[; ;menu_screen.c: 47:         if (arrow == 1)
+[e $ ! == _arrow -> 1 `i 6  ]
+"48
+[; ;menu_screen.c: 48:         {
+{
+"49
+[; ;menu_screen.c: 49:             clcd_write(0x01, 0);
+[e ( _clcd_write (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"50
+[; ;menu_screen.c: 50:             arrow = 0;
+[e = _arrow -> 0 `i ]
+"51
+[; ;menu_screen.c: 51:         }
+}
+[e $U 7  ]
+"52
+[; ;menu_screen.c: 52:         else
+[e :U 6 ]
+"53
+[; ;menu_screen.c: 53:         {
+{
+"54
+[; ;menu_screen.c: 54:             if (count > 0)
+[e $ ! > _count -> 0 `i 8  ]
+"55
+[; ;menu_screen.c: 55:             {
+{
+"56
+[; ;menu_screen.c: 56:                 count--;
+[e -- _count -> 1 `i ]
+"57
+[; ;menu_screen.c: 57:             }
+}
+[e :U 8 ]
+"58
+[; ;menu_screen.c: 58:         }
+}
+[e :U 7 ]
+"59
+[; ;menu_screen.c: 59:     }
+}
+[e :U 5 ]
+"62
+[; ;menu_screen.c: 62:     if (key == 12)
+[e $ ! == -> _key `i -> 12 `i 9  ]
+"63
+[; ;menu_screen.c: 63:     {
+{
+"64
+[; ;menu_screen.c: 64:         if (arrow == 0)
+[e $ ! == _arrow -> 0 `i 10  ]
+"65
+[; ;menu_screen.c: 65:         {
+{
+"66
+[; ;menu_screen.c: 66:             clcd_write(0x01, 0);
+[e ( _clcd_write (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"67
+[; ;menu_screen.c: 67:             arrow = 1;
+[e = _arrow -> 1 `i ]
+"68
+[; ;menu_screen.c: 68:         }
+}
+[e $U 11  ]
+"69
+[; ;menu_screen.c: 69:         else
+[e :U 10 ]
+"70
+[; ;menu_screen.c: 70:         {
+{
+"71
+[; ;menu_screen.c: 71:             if (count < 2)
+[e $ ! < _count -> 2 `i 12  ]
+"72
+[; ;menu_screen.c: 72:             {
+{
+"73
+[; ;menu_screen.c: 73:                 count++;
+[e ++ _count -> 1 `i ]
+"74
+[; ;menu_screen.c: 74:             }
+}
+[e :U 12 ]
+"75
+[; ;menu_screen.c: 75:         }
+}
+[e :U 11 ]
+"76
+[; ;menu_screen.c: 76:     }
+}
+[e :U 9 ]
+"79
+[; ;menu_screen.c: 79:     display();
+[e ( _display ..  ]
+"82
+[; ;menu_screen.c: 82:     if (key == 1)
+[e $ ! == -> _key `i -> 1 `i 13  ]
+"83
+[; ;menu_screen.c: 83:     {
+{
+"84
+[; ;menu_screen.c: 84:         clcd_write(0x01, 0);
+[e ( _clcd_write (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"85
+[; ;menu_screen.c: 85:         if(count + arrow == 0)
+[e $ ! == + _count _arrow -> 0 `i 14  ]
+"86
+[; ;menu_screen.c: 86:         {
+{
+"87
+[; ;menu_screen.c: 87:             flag_event = 2;
+[e = _flag_event -> 2 `i ]
+"88
+[; ;menu_screen.c: 88:         }
+}
+[e :U 14 ]
+"89
+[; ;menu_screen.c: 89:         if(count + arrow == 1)
+[e $ ! == + _count _arrow -> 1 `i 15  ]
+"90
+[; ;menu_screen.c: 90:         {
+{
+"91
+[; ;menu_screen.c: 91:             flag_event = 3;
+[e = _flag_event -> 3 `i ]
+"92
+[; ;menu_screen.c: 92:         }
+}
+[e :U 15 ]
+"93
+[; ;menu_screen.c: 93:         if(count + arrow == 2)
+[e $ ! == + _count _arrow -> 2 `i 16  ]
+"94
+[; ;menu_screen.c: 94:         {
+{
+"95
+[; ;menu_screen.c: 95:             flag_event = 4;
+[e = _flag_event -> 4 `i ]
+"96
+[; ;menu_screen.c: 96:         }
+}
+[e :U 16 ]
+"97
+[; ;menu_screen.c: 97:         if(count + arrow == 3)
+[e $ ! == + _count _arrow -> 3 `i 17  ]
+"98
+[; ;menu_screen.c: 98:         {
+{
+"99
+[; ;menu_screen.c: 99:             flag_event = 5;
+[e = _flag_event -> 5 `i ]
+"100
+[; ;menu_screen.c: 100:         }
+}
+[e :U 17 ]
+"101
+[; ;menu_screen.c: 101:     }
+}
+[e :U 13 ]
+"102
+[; ;menu_screen.c: 102:     if (key == 2)
+[e $ ! == -> _key `i -> 2 `i 18  ]
+"103
+[; ;menu_screen.c: 103:     {
+{
+"104
+[; ;menu_screen.c: 104:         clcd_write(0x01, 0);
+[e ( _clcd_write (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"105
+[; ;menu_screen.c: 105:         count = 0;
+[e = _count -> 0 `i ]
+"106
+[; ;menu_screen.c: 106:         arrow = 0;
+[e = _arrow -> 0 `i ]
+"107
+[; ;menu_screen.c: 107:         flag_event = 0;
+[e = _flag_event -> 0 `i ]
+"108
+[; ;menu_screen.c: 108:     }
+}
+[e :U 18 ]
+"109
+[; ;menu_screen.c: 109: }
+[e :UE 4 ]
+}
+"112
+[; ;menu_screen.c: 112: void store_log()
+[v _store_log `(v ~T0 @X0 1 ef ]
+"113
+[; ;menu_screen.c: 113: {
+{
+[e :U _store_log ]
+[f ]
+"114
+[; ;menu_screen.c: 114:     char add = 0;
+[v _add `uc ~T0 @X0 1 a ]
+[e = _add -> -> 0 `i `uc ]
+"115
+[; ;menu_screen.c: 115:     unsigned int log_index = 0;
+[v _log_index `ui ~T0 @X0 1 a ]
+[e = _log_index -> -> 0 `i `ui ]
+"116
+[; ;menu_screen.c: 116:     log_index = event_count > 10 ? (10- (event_count % 10)) : 0;
+[e = _log_index -> ? > _event_count -> 10 `i : - -> 10 `i % _event_count -> 10 `i -> 0 `i `ui ]
+"117
+[; ;menu_screen.c: 117:     total_logs = (event_count > 10) ? 10 : event_count;
+[e = _total_logs -> ? > _event_count -> 10 `i : -> 10 `i _event_count `ui ]
+"119
+[; ;menu_screen.c: 119:     for (int i = 0; i < total_logs; i++)
+{
+[v _i `i ~T0 @X0 1 a ]
+[e = _i -> 0 `i ]
+[e $U 23  ]
+[e :U 20 ]
+"120
+[; ;menu_screen.c: 120:     {
+{
+"121
+[; ;menu_screen.c: 121:         for(int j=0;j<17;j++)
+{
+[v _j `i ~T0 @X0 1 a ]
+[e = _j -> 0 `i ]
+[e $ < _j -> 17 `i 24  ]
+[e $U 25  ]
+[e :U 24 ]
+"122
+[; ;menu_screen.c: 122:         {
+{
+"123
+[; ;menu_screen.c: 123:             if(j == 0)
+[e $ ! == _j -> 0 `i 27  ]
+"124
+[; ;menu_screen.c: 124:             {
+{
+"125
+[; ;menu_screen.c: 125:                 log[log_index][j] = log_index + '0';
+[e = *U + &U *U + &U _log * -> _log_index `ux -> * -> # *U &U *U &U _log `ui -> -> 17 `i `ui `ux * -> -> _j `ui `ux -> -> # *U &U *U + &U _log * -> _log_index `ux -> * -> # *U &U *U &U _log `ui -> -> 17 `i `ui `ux `ui `ux -> + _log_index -> 48 `ui `uc ]
+"126
+[; ;menu_screen.c: 126:             }
+}
+[e $U 28  ]
+"127
+[; ;menu_screen.c: 127:             else if(j==10 || j==13 || j == 1)
+[e :U 27 ]
+[e $ ! || || == _j -> 10 `i == _j -> 13 `i == _j -> 1 `i 29  ]
+"128
+[; ;menu_screen.c: 128:             {
+{
+"129
+[; ;menu_screen.c: 129:                 log[log_index][j]=' ';
+[e = *U + &U *U + &U _log * -> _log_index `ux -> * -> # *U &U *U &U _log `ui -> -> 17 `i `ui `ux * -> -> _j `ui `ux -> -> # *U &U *U + &U _log * -> _log_index `ux -> * -> # *U &U *U &U _log `ui -> -> 17 `i `ui `ux `ui `ux -> -> 32 `ui `uc ]
+"130
+[; ;menu_screen.c: 130:             }
+}
+[e $U 30  ]
+"131
+[; ;menu_screen.c: 131:             else if(j == 16)
+[e :U 29 ]
+[e $ ! == _j -> 16 `i 31  ]
+"132
+[; ;menu_screen.c: 132:             {
+{
+"133
+[; ;menu_screen.c: 133:                 log[log_index][j]='\0';
+[e = *U + &U *U + &U _log * -> _log_index `ux -> * -> # *U &U *U &U _log `ui -> -> 17 `i `ui `ux * -> -> _j `ui `ux -> -> # *U &U *U + &U _log * -> _log_index `ux -> * -> # *U &U *U &U _log `ui -> -> 17 `i `ui `ux `ui `ux -> -> 0 `ui `uc ]
+"134
+[; ;menu_screen.c: 134:             }
+}
+[e $U 32  ]
+"135
+[; ;menu_screen.c: 135:             else
+[e :U 31 ]
+"136
+[; ;menu_screen.c: 136:             {
+{
+"137
+[; ;menu_screen.c: 137:                 log[log_index][j] = read_EEPROM(add++);
+[e = *U + &U *U + &U _log * -> _log_index `ux -> * -> # *U &U *U &U _log `ui -> -> 17 `i `ui `ux * -> -> _j `ui `ux -> -> # *U &U *U + &U _log * -> _log_index `ux -> * -> # *U &U *U &U _log `ui -> -> 17 `i `ui `ux `ui `ux ( _read_EEPROM (1 -> ++ _add -> -> 1 `i `uc `uc ]
+"138
+[; ;menu_screen.c: 138:             }
+}
+[e :U 32 ]
+[e :U 30 ]
+[e :U 28 ]
+"139
+[; ;menu_screen.c: 139:         }
+}
+[e ++ _j -> 1 `i ]
+[e $ < _j -> 17 `i 24  ]
+[e :U 25 ]
+}
+"140
+[; ;menu_screen.c: 140:         log_index = (log_index + 1) % 10;
+[e = _log_index % + _log_index -> -> 1 `i `ui -> -> 10 `i `ui ]
+"141
+[; ;menu_screen.c: 141:     }
+}
+[e ++ _i -> 1 `i ]
+[e :U 23 ]
+[e $ < -> _i `ui _total_logs 20  ]
+[e :U 21 ]
+}
+"142
+[; ;menu_screen.c: 142: }
+[e :UE 19 ]
+}
+"145
+[; ;menu_screen.c: 145: void view_log(void)
+[v _view_log `(v ~T0 @X0 1 ef ]
+"146
+[; ;menu_screen.c: 146: {
+{
+[e :U _view_log ]
+[f ]
+"147
+[; ;menu_screen.c: 147:     store_log();
+[e ( _store_log ..  ]
+"150
+[; ;menu_screen.c: 150:     if (total_logs == 0)
+[e $ ! == _total_logs -> -> 0 `i `ui 34  ]
+"151
+[; ;menu_screen.c: 151:     {
+{
+"152
+[; ;menu_screen.c: 152:         if (delay++ < 500)
+[e $ ! < ++ _delay -> -> -> 1 `i `l `ul -> -> -> 500 `i `l `ul 35  ]
+"153
+[; ;menu_screen.c: 153:         {
+{
+"154
+[; ;menu_screen.c: 154:             clcd_write(0x01, 0);
+[e ( _clcd_write (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"155
+[; ;menu_screen.c: 155:             clcd_print("No logs to      ", (0x80 + (0)));
+[e ( _clcd_print (2 , :s 5C -> + -> 128 `i -> 0 `i `uc ]
+"156
+[; ;menu_screen.c: 156:             clcd_print("Display         ", (0xC0 + (0)));
+[e ( _clcd_print (2 , :s 6C -> + -> 192 `i -> 0 `i `uc ]
+"157
+[; ;menu_screen.c: 157:         }
+}
+[e $U 36  ]
+"158
+[; ;menu_screen.c: 158:         else
+[e :U 35 ]
+"159
+[; ;menu_screen.c: 159:         {
+{
+"160
+[; ;menu_screen.c: 160:             delay = 0;
+[e = _delay -> -> -> 0 `i `l `ul ]
+"161
+[; ;menu_screen.c: 161:             arrow = 0;
+[e = _arrow -> 0 `i ]
+"162
+[; ;menu_screen.c: 162:             count = 0;
+[e = _count -> 0 `i ]
+"163
+[; ;menu_screen.c: 163:             flag_event = 1;
+[e = _flag_event -> 1 `i ]
+"164
+[; ;menu_screen.c: 164:         }
+}
+[e :U 36 ]
+"165
+[; ;menu_screen.c: 165:         return;
+[e $UE 33  ]
+"166
+[; ;menu_screen.c: 166:     }
+}
+[e :U 34 ]
+"169
+[; ;menu_screen.c: 169:     clcd_print("L Time     E  S", (0x80 + (0)));
+[e ( _clcd_print (2 , :s 7C -> + -> 128 `i -> 0 `i `uc ]
+"170
+[; ;menu_screen.c: 170:     clcd_print(log[current_log], (0xC0 + (0)));
+[e ( _clcd_print (2 , -> &U *U + &U _log * -> _current_log `ux -> * -> # *U &U *U &U _log `ui -> -> 17 `i `ui `ux `*Cuc -> + -> 192 `i -> 0 `i `uc ]
+"173
+[; ;menu_screen.c: 173:     if (key == 11 && current_log < total_logs - 1)
+[e $ ! && == -> _key `i -> 11 `i < _current_log - _total_logs -> -> 1 `i `ui 37  ]
+"174
+[; ;menu_screen.c: 174:     {
+{
+"175
+[; ;menu_screen.c: 175:         current_log++;
+[e ++ _current_log -> -> 1 `i `ui ]
+"176
+[; ;menu_screen.c: 176:     }
+}
+[e $U 38  ]
+"177
+[; ;menu_screen.c: 177:     else if (key == 12 && current_log > 0)
+[e :U 37 ]
+[e $ ! && == -> _key `i -> 12 `i > _current_log -> -> 0 `i `ui 39  ]
+"178
+[; ;menu_screen.c: 178:     {
+{
+"179
+[; ;menu_screen.c: 179:         current_log--;
+[e -- _current_log -> -> 1 `i `ui ]
+"180
+[; ;menu_screen.c: 180:     }
+}
+[e $U 40  ]
+"181
+[; ;menu_screen.c: 181:     else if (key == 2)
+[e :U 39 ]
+[e $ ! == -> _key `i -> 2 `i 41  ]
+"182
+[; ;menu_screen.c: 182:     {
+{
+"183
+[; ;menu_screen.c: 183:         current_log = 0;
+[e = _current_log -> -> 0 `i `ui ]
+"184
+[; ;menu_screen.c: 184:         flag_event = 1;
+[e = _flag_event -> 1 `i ]
+"185
+[; ;menu_screen.c: 185:     }
+}
+[e :U 41 ]
+[e :U 40 ]
+[e :U 38 ]
+"186
+[; ;menu_screen.c: 186: }
+[e :UE 33 ]
+}
+"189
+[; ;menu_screen.c: 189: void clear_log(void)
+[v _clear_log `(v ~T0 @X0 1 ef ]
+"190
+[; ;menu_screen.c: 190: {
+{
+[e :U _clear_log ]
+[f ]
+"192
+[; ;menu_screen.c: 192:     if (event_count == 0)
+[e $ ! == _event_count -> 0 `i 43  ]
+"193
+[; ;menu_screen.c: 193:     {
+{
+"194
+[; ;menu_screen.c: 194:         if (delay++ < 500)
+[e $ ! < ++ _delay -> -> -> 1 `i `l `ul -> -> -> 500 `i `l `ul 44  ]
+"195
+[; ;menu_screen.c: 195:         {
+{
+"196
+[; ;menu_screen.c: 196:             clcd_write(0x01, 0);
+[e ( _clcd_write (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"197
+[; ;menu_screen.c: 197:             clcd_print("No logs to be   ", (0x80 + (0)));
+[e ( _clcd_print (2 , :s 8C -> + -> 128 `i -> 0 `i `uc ]
+"198
+[; ;menu_screen.c: 198:             clcd_print("Cleared         ", (0xC0 + (0)));
+[e ( _clcd_print (2 , :s 9C -> + -> 192 `i -> 0 `i `uc ]
+"199
+[; ;menu_screen.c: 199:         }
+}
+[e $U 45  ]
+"200
+[; ;menu_screen.c: 200:         else
+[e :U 44 ]
+"201
+[; ;menu_screen.c: 201:         {
+{
+"202
+[; ;menu_screen.c: 202:             delay = 0;
+[e = _delay -> -> -> 0 `i `l `ul ]
+"203
+[; ;menu_screen.c: 203:             count = 0;
+[e = _count -> 0 `i ]
+"204
+[; ;menu_screen.c: 204:             arrow = 0;
+[e = _arrow -> 0 `i ]
+"205
+[; ;menu_screen.c: 205:             flag_event = 1;
+[e = _flag_event -> 1 `i ]
+"206
+[; ;menu_screen.c: 206:         }
+}
+[e :U 45 ]
+"207
+[; ;menu_screen.c: 207:         return;
+[e $UE 42  ]
+"208
+[; ;menu_screen.c: 208:     }
+}
+[e $U 46  ]
+"209
+[; ;menu_screen.c: 209:     else
+[e :U 43 ]
+"210
+[; ;menu_screen.c: 210:     {
+{
+"211
+[; ;menu_screen.c: 211:         if(delay++ < 500)
+[e $ ! < ++ _delay -> -> -> 1 `i `l `ul -> -> -> 500 `i `l `ul 47  ]
+"212
+[; ;menu_screen.c: 212:         {
+{
+"213
+[; ;menu_screen.c: 213:             clcd_write(0x01, 0);
+[e ( _clcd_write (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"214
+[; ;menu_screen.c: 214:             clcd_print("Logs cleared    ", (0x80 + (0)));
+[e ( _clcd_print (2 , :s 10C -> + -> 128 `i -> 0 `i `uc ]
+"215
+[; ;menu_screen.c: 215:             clcd_print("Successfully    ", (0xC0 + (0)));
+[e ( _clcd_print (2 , :s 11C -> + -> 192 `i -> 0 `i `uc ]
+"216
+[; ;menu_screen.c: 216:         }
+}
+[e $U 48  ]
+"217
+[; ;menu_screen.c: 217:         else
+[e :U 47 ]
+"218
+[; ;menu_screen.c: 218:         {
+{
+"219
+[; ;menu_screen.c: 219:             event_count = 0;
+[e = _event_count -> 0 `i ]
+"220
+[; ;menu_screen.c: 220:             addrs = 0x00;
+[e = _addrs -> -> 0 `i `uc ]
+"221
+[; ;menu_screen.c: 221:             delay = 0;
+[e = _delay -> -> -> 0 `i `l `ul ]
+"222
+[; ;menu_screen.c: 222:             count = 0;
+[e = _count -> 0 `i ]
+"223
+[; ;menu_screen.c: 223:             arrow = 0;
+[e = _arrow -> 0 `i ]
+"224
+[; ;menu_screen.c: 224:             flag_event = 1;
+[e = _flag_event -> 1 `i ]
+"225
+[; ;menu_screen.c: 225:         }
+}
+[e :U 48 ]
+"226
+[; ;menu_screen.c: 226:     }
+}
+[e :U 46 ]
+"227
+[; ;menu_screen.c: 227: }
+[e :UE 42 ]
+}
+"230
+[; ;menu_screen.c: 230: void download_log()
+[v _download_log `(v ~T0 @X0 1 ef ]
+"231
+[; ;menu_screen.c: 231: {
+{
+[e :U _download_log ]
+[f ]
+"232
+[; ;menu_screen.c: 232:     store_log();
+[e ( _store_log ..  ]
+"234
+[; ;menu_screen.c: 234:     if(total_logs == 0)
+[e $ ! == _total_logs -> -> 0 `i `ui 50  ]
+"235
+[; ;menu_screen.c: 235:     {
+{
+"236
+[; ;menu_screen.c: 236:         puts("No logs to be downloaded\n\r");
+[e ( _puts :s 12C ]
+"237
+[; ;menu_screen.c: 237:         clcd_write(0x01, 0);
+[e ( _clcd_write (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"238
+[; ;menu_screen.c: 238:         clcd_print("No logs to be   ", (0x80 + (0)));
+[e ( _clcd_print (2 , :s 13C -> + -> 128 `i -> 0 `i `uc ]
+"239
+[; ;menu_screen.c: 239:         clcd_print("downloaded      ", (0xC0 + (0)));
+[e ( _clcd_print (2 , :s 14C -> + -> 192 `i -> 0 `i `uc ]
+"240
+[; ;menu_screen.c: 240:         for (unsigned long int i = 0; i < 500000; i++);
+{
+[v _i `ul ~T0 @X0 1 a ]
+[e = _i -> -> -> 0 `i `l `ul ]
+[e $ < _i -> -> 500000 `l `ul 51  ]
+[e $U 52  ]
+[e :U 51 ]
+[e ++ _i -> -> -> 1 `i `l `ul ]
+[e $ < _i -> -> 500000 `l `ul 51  ]
+[e :U 52 ]
+}
+"241
+[; ;menu_screen.c: 241:         count = 0;
+[e = _count -> 0 `i ]
+"242
+[; ;menu_screen.c: 242:         arrow = 0;
+[e = _arrow -> 0 `i ]
+"243
+[; ;menu_screen.c: 243:         flag_event = 1;
+[e = _flag_event -> 1 `i ]
+"244
+[; ;menu_screen.c: 244:         return;
+[e $UE 49  ]
+"245
+[; ;menu_screen.c: 245:     }
+}
+[e $U 54  ]
+"247
+[; ;menu_screen.c: 247:     else
+[e :U 50 ]
+"248
+[; ;menu_screen.c: 248:     {
+{
+"249
+[; ;menu_screen.c: 249:         if (delay++ < 100)
+[e $ ! < ++ _delay -> -> -> 1 `i `l `ul -> -> -> 100 `i `l `ul 55  ]
+"250
+[; ;menu_screen.c: 250:         {
+{
+"251
+[; ;menu_screen.c: 251:             clcd_write(0x01, 0);
+[e ( _clcd_write (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"252
+[; ;menu_screen.c: 252:             clcd_print("download is  ", (0x80 + (0)));
+[e ( _clcd_print (2 , :s 15C -> + -> 128 `i -> 0 `i `uc ]
+"253
+[; ;menu_screen.c: 253:             clcd_print("completed    ", (0xC0 + (0)));
+[e ( _clcd_print (2 , :s 16C -> + -> 192 `i -> 0 `i `uc ]
+"254
+[; ;menu_screen.c: 254:         }
+}
+[e $U 56  ]
+"255
+[; ;menu_screen.c: 255:         else
+[e :U 55 ]
+"256
+[; ;menu_screen.c: 256:         {
+{
+"258
+[; ;menu_screen.c: 258:             puts("L TIME     E  S\n\r");
+[e ( _puts :s 17C ]
+"259
+[; ;menu_screen.c: 259:             for(int i = 0;i < total_logs;i++)
+{
+[v _i `i ~T0 @X0 1 a ]
+[e = _i -> 0 `i ]
+[e $U 60  ]
+[e :U 57 ]
+"260
+[; ;menu_screen.c: 260:             {
+{
+"261
+[; ;menu_screen.c: 261:                 puts(log[i]);
+[e ( _puts &U *U + &U _log * -> -> _i `ui `ux -> * -> # *U &U *U &U _log `ui -> -> 17 `i `ui `ux ]
+"262
+[; ;menu_screen.c: 262:                 puts("\n\r");
+[e ( _puts :s 18C ]
+"263
+[; ;menu_screen.c: 263:             }
+}
+[e ++ _i -> 1 `i ]
+[e :U 60 ]
+[e $ < -> _i `ui _total_logs 57  ]
+[e :U 58 ]
+}
+"264
+[; ;menu_screen.c: 264:             puts("\n\r");
+[e ( _puts :s 19C ]
+"265
+[; ;menu_screen.c: 265:             delay = 0;
+[e = _delay -> -> -> 0 `i `l `ul ]
+"266
+[; ;menu_screen.c: 266:             count = 0;
+[e = _count -> 0 `i ]
+"267
+[; ;menu_screen.c: 267:             arrow = 0;
+[e = _arrow -> 0 `i ]
+"268
+[; ;menu_screen.c: 268:             flag_event = 1;
+[e = _flag_event -> 1 `i ]
+"269
+[; ;menu_screen.c: 269:         }
+}
+[e :U 56 ]
+"270
+[; ;menu_screen.c: 270:     }
+}
+[e :U 54 ]
+"271
+[; ;menu_screen.c: 271: }
+[e :UE 49 ]
+}
+[a 7C 76 32 84 105 109 101 32 32 32 32 32 69 32 32 83 0 ]
+[a 1C 45 62 0 ]
+[a 4C 45 62 0 ]
+[a 15C 100 111 119 110 108 111 97 100 32 105 115 32 32 0 ]
+[a 8C 78 111 32 108 111 103 115 32 116 111 32 98 101 32 32 32 0 ]
+[a 13C 78 111 32 108 111 103 115 32 116 111 32 98 101 32 32 32 0 ]
+[a 11C 83 117 99 99 101 115 115 102 117 108 108 121 32 32 32 32 0 ]
+[a 16C 99 111 109 112 108 101 116 101 100 32 32 32 32 0 ]
+[a 10C 76 111 103 115 32 99 108 101 97 114 101 100 32 32 32 32 0 ]
+[a 5C 78 111 32 108 111 103 115 32 116 111 32 32 32 32 32 32 0 ]
+[a 14C 100 111 119 110 108 111 97 100 101 100 32 32 32 32 32 32 0 ]
+[a 6C 68 105 115 112 108 97 121 32 32 32 32 32 32 32 32 32 0 ]
+[a 9C 67 108 101 97 114 101 100 32 32 32 32 32 32 32 32 32 0 ]
+[a 2C 32 32 0 ]
+[a 3C 32 32 0 ]
+[a 12C 78 111 32 108 111 103 115 32 116 111 32 98 101 32 100 111 119 110 108 111 97 100 101 100 10 13 0 ]
+[a 17C 76 32 84 73 77 69 32 32 32 32 32 69 32 32 83 10 13 0 ]
+[a 18C 10 13 0 ]
+[a 19C 10 13 0 ]

@@ -1,0 +1,534 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"10 ./main.h
+[; ;./main.h: 10: void get_time();
+[v _get_time `(v ~T0 @X0 0 ef ]
+"17 set_time.c
+[; ;set_time.c: 17: extern unsigned char key;
+[v _key `uc ~T0 @X0 0 e ]
+"19
+[; ;set_time.c: 19: extern unsigned char time[9], clock_reg[3];
+[v _time `uc ~T0 @X0 -> 0 `x e ]
+"47 ./clcd.h
+[; ;./clcd.h: 47: void clcd_print(const unsigned char *data, unsigned char addr);
+[v _clcd_print `(v ~T0 @X0 0 ef2`*Cuc`uc ]
+"49
+[; ;./clcd.h: 49: void clcd_putch(const unsigned char data, unsigned char addr);
+[v _clcd_putch `(v ~T0 @X0 0 ef2`Cuc`uc ]
+"19 set_time.c
+[; ;set_time.c: 19: extern unsigned char time[9], clock_reg[3];
+[v _clock_reg `uc ~T0 @X0 -> 0 `x e ]
+"23 ./ds1307_1.h
+[; ;./ds1307_1.h: 23: void write_ds1307(unsigned char address1, unsigned char data);
+[v _write_ds1307 `(v ~T0 @X0 0 ef2`uc`uc ]
+"51 ./clcd.h
+[; ;./clcd.h: 51: void clcd_write(unsigned char bit_values, unsigned char control_bit);
+[v _clcd_write `(v ~T0 @X0 0 ef2`uc`uc ]
+"16 set_time.c
+[; ;set_time.c: 16: extern int count, arrow;
+[v _count `i ~T0 @X0 0 e ]
+[v _arrow `i ~T0 @X0 0 e ]
+"18
+[; ;set_time.c: 18: extern int flag_event;
+[v _flag_event `i ~T0 @X0 0 e ]
+"20 set_time.c
+[; ;set_time.c: 20: unsigned char time_field = 0;
+[v _time_field `uc ~T0 @X0 1 e ]
+[i _time_field
+-> -> 0 `i `uc
+]
+"21
+[; ;set_time.c: 21: unsigned int blink = 0;
+[v _blink `ui ~T0 @X0 1 e ]
+[i _blink
+-> -> 0 `i `ui
+]
+"22
+[; ;set_time.c: 22: static int once2 = 0;
+[v _once2 `i ~T0 @X0 1 s ]
+[i _once2
+-> 0 `i
+]
+"24
+[; ;set_time.c: 24: void set_time(void)
+[v _set_time `(v ~T0 @X0 1 ef ]
+"25
+[; ;set_time.c: 25: {
+{
+[e :U _set_time ]
+[f ]
+"27
+[; ;set_time.c: 27:     if (once2 == 0)
+[e $ ! == _once2 -> 0 `i 2  ]
+"28
+[; ;set_time.c: 28:     {
+{
+"29
+[; ;set_time.c: 29:         get_time();
+[e ( _get_time ..  ]
+"30
+[; ;set_time.c: 30:         once2 = 1;
+[e = _once2 -> 1 `i ]
+"31
+[; ;set_time.c: 31:     }
+}
+[e :U 2 ]
+"34
+[; ;set_time.c: 34:     if (key == 12)
+[e $ ! == -> _key `i -> 12 `i 3  ]
+"35
+[; ;set_time.c: 35:     {
+{
+"36
+[; ;set_time.c: 36:         time_field++;
+[e ++ _time_field -> -> 1 `i `uc ]
+"37
+[; ;set_time.c: 37:         if (time_field == 3)
+[e $ ! == -> _time_field `i -> 3 `i 4  ]
+"38
+[; ;set_time.c: 38:         {
+{
+"39
+[; ;set_time.c: 39:             time_field = 0;
+[e = _time_field -> -> 0 `i `uc ]
+"40
+[; ;set_time.c: 40:         }
+}
+[e :U 4 ]
+"41
+[; ;set_time.c: 41:     }
+}
+[e :U 3 ]
+"44
+[; ;set_time.c: 44:     if (key == 11 && time_field == 0)
+[e $ ! && == -> _key `i -> 11 `i == -> _time_field `i -> 0 `i 5  ]
+"45
+[; ;set_time.c: 45:     {
+{
+"46
+[; ;set_time.c: 46:         time[1]++;
+[e ++ *U + &U _time * -> -> -> 1 `i `ui `ux -> -> # *U &U _time `ui `ux -> -> 1 `i `uc ]
+"47
+[; ;set_time.c: 47:         if (time[1] > '9')
+[e $ ! > -> *U + &U _time * -> -> -> 1 `i `ui `ux -> -> # *U &U _time `ui `ux `ui -> 57 `ui 6  ]
+"48
+[; ;set_time.c: 48:         {
+{
+"49
+[; ;set_time.c: 49:             time[0]++;
+[e ++ *U + &U _time * -> -> -> 0 `i `ui `ux -> -> # *U &U _time `ui `ux -> -> 1 `i `uc ]
+"50
+[; ;set_time.c: 50:             time[1] = '0';
+[e = *U + &U _time * -> -> -> 1 `i `ui `ux -> -> # *U &U _time `ui `ux -> -> 48 `ui `uc ]
+"51
+[; ;set_time.c: 51:         }
+}
+[e :U 6 ]
+"53
+[; ;set_time.c: 53:         if (time[0] >= '2' && time[1] >= '4')
+[e $ ! && >= -> *U + &U _time * -> -> -> 0 `i `ui `ux -> -> # *U &U _time `ui `ux `ui -> 50 `ui >= -> *U + &U _time * -> -> -> 1 `i `ui `ux -> -> # *U &U _time `ui `ux `ui -> 52 `ui 7  ]
+"54
+[; ;set_time.c: 54:         {
+{
+"55
+[; ;set_time.c: 55:             time[0] = '0';
+[e = *U + &U _time * -> -> -> 0 `i `ui `ux -> -> # *U &U _time `ui `ux -> -> 48 `ui `uc ]
+"56
+[; ;set_time.c: 56:             time[1] = '0';
+[e = *U + &U _time * -> -> -> 1 `i `ui `ux -> -> # *U &U _time `ui `ux -> -> 48 `ui `uc ]
+"57
+[; ;set_time.c: 57:         }
+}
+[e :U 7 ]
+"58
+[; ;set_time.c: 58:     }
+}
+[e $U 8  ]
+"60
+[; ;set_time.c: 60:     else if (key == 11 && time_field == 1)
+[e :U 5 ]
+[e $ ! && == -> _key `i -> 11 `i == -> _time_field `i -> 1 `i 9  ]
+"61
+[; ;set_time.c: 61:     {
+{
+"62
+[; ;set_time.c: 62:         time[4]++;
+[e ++ *U + &U _time * -> -> -> 4 `i `ui `ux -> -> # *U &U _time `ui `ux -> -> 1 `i `uc ]
+"63
+[; ;set_time.c: 63:         if (time[4] > '9')
+[e $ ! > -> *U + &U _time * -> -> -> 4 `i `ui `ux -> -> # *U &U _time `ui `ux `ui -> 57 `ui 10  ]
+"64
+[; ;set_time.c: 64:         {
+{
+"65
+[; ;set_time.c: 65:             time[3]++;
+[e ++ *U + &U _time * -> -> -> 3 `i `ui `ux -> -> # *U &U _time `ui `ux -> -> 1 `i `uc ]
+"66
+[; ;set_time.c: 66:             time[4] = '0';
+[e = *U + &U _time * -> -> -> 4 `i `ui `ux -> -> # *U &U _time `ui `ux -> -> 48 `ui `uc ]
+"67
+[; ;set_time.c: 67:         }
+}
+[e :U 10 ]
+"69
+[; ;set_time.c: 69:         if (time[3] >= '6' && time[4] >= '0')
+[e $ ! && >= -> *U + &U _time * -> -> -> 3 `i `ui `ux -> -> # *U &U _time `ui `ux `ui -> 54 `ui >= -> *U + &U _time * -> -> -> 4 `i `ui `ux -> -> # *U &U _time `ui `ux `ui -> 48 `ui 11  ]
+"70
+[; ;set_time.c: 70:         {
+{
+"71
+[; ;set_time.c: 71:             time[3] = '0';
+[e = *U + &U _time * -> -> -> 3 `i `ui `ux -> -> # *U &U _time `ui `ux -> -> 48 `ui `uc ]
+"72
+[; ;set_time.c: 72:             time[4] = '0';
+[e = *U + &U _time * -> -> -> 4 `i `ui `ux -> -> # *U &U _time `ui `ux -> -> 48 `ui `uc ]
+"73
+[; ;set_time.c: 73:         }
+}
+[e :U 11 ]
+"74
+[; ;set_time.c: 74:     }
+}
+[e $U 12  ]
+"76
+[; ;set_time.c: 76:     else if (key == 11 && time_field == 2)
+[e :U 9 ]
+[e $ ! && == -> _key `i -> 11 `i == -> _time_field `i -> 2 `i 13  ]
+"77
+[; ;set_time.c: 77:     {
+{
+"78
+[; ;set_time.c: 78:         time[7]++;
+[e ++ *U + &U _time * -> -> -> 7 `i `ui `ux -> -> # *U &U _time `ui `ux -> -> 1 `i `uc ]
+"79
+[; ;set_time.c: 79:         if (time[7] > '9')
+[e $ ! > -> *U + &U _time * -> -> -> 7 `i `ui `ux -> -> # *U &U _time `ui `ux `ui -> 57 `ui 14  ]
+"80
+[; ;set_time.c: 80:         {
+{
+"81
+[; ;set_time.c: 81:             time[6]++;
+[e ++ *U + &U _time * -> -> -> 6 `i `ui `ux -> -> # *U &U _time `ui `ux -> -> 1 `i `uc ]
+"82
+[; ;set_time.c: 82:             time[7] = '0';
+[e = *U + &U _time * -> -> -> 7 `i `ui `ux -> -> # *U &U _time `ui `ux -> -> 48 `ui `uc ]
+"83
+[; ;set_time.c: 83:         }
+}
+[e :U 14 ]
+"85
+[; ;set_time.c: 85:         if (time[6] >= '6' && time[7] >= '0')
+[e $ ! && >= -> *U + &U _time * -> -> -> 6 `i `ui `ux -> -> # *U &U _time `ui `ux `ui -> 54 `ui >= -> *U + &U _time * -> -> -> 7 `i `ui `ux -> -> # *U &U _time `ui `ux `ui -> 48 `ui 15  ]
+"86
+[; ;set_time.c: 86:         {
+{
+"87
+[; ;set_time.c: 87:             time[6] = '0';
+[e = *U + &U _time * -> -> -> 6 `i `ui `ux -> -> # *U &U _time `ui `ux -> -> 48 `ui `uc ]
+"88
+[; ;set_time.c: 88:             time[7] = '0';
+[e = *U + &U _time * -> -> -> 7 `i `ui `ux -> -> # *U &U _time `ui `ux -> -> 48 `ui `uc ]
+"89
+[; ;set_time.c: 89:         }
+}
+[e :U 15 ]
+"90
+[; ;set_time.c: 90:     }
+}
+[e :U 13 ]
+[e :U 12 ]
+[e :U 8 ]
+"93
+[; ;set_time.c: 93:     clcd_print("HR:MN:SC", (0x80 + (0)));
+[e ( _clcd_print (2 , :s 1C -> + -> 128 `i -> 0 `i `uc ]
+"94
+[; ;set_time.c: 94:     if (time_field == 0)
+[e $ ! == -> _time_field `i -> 0 `i 16  ]
+"95
+[; ;set_time.c: 95:     {
+{
+"97
+[; ;set_time.c: 97:         if (blink++ < 50)
+[e $ ! < ++ _blink -> -> 1 `i `ui -> -> 50 `i `ui 17  ]
+"98
+[; ;set_time.c: 98:         {
+{
+"99
+[; ;set_time.c: 99:             clcd_putch(time[0], (0xC0 + (2)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 0 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 2 `i `uc ]
+"100
+[; ;set_time.c: 100:             clcd_putch(time[1], (0xC0 + (3)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 1 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 3 `i `uc ]
+"101
+[; ;set_time.c: 101:         }
+}
+[e $U 18  ]
+"102
+[; ;set_time.c: 102:         else
+[e :U 17 ]
+"103
+[; ;set_time.c: 103:         {
+{
+"104
+[; ;set_time.c: 104:             clcd_putch(' ', (0xC0 + (2)));
+[e ( _clcd_putch (2 , -> -> 32 `ui `uc -> + -> 192 `i -> 2 `i `uc ]
+"105
+[; ;set_time.c: 105:             clcd_putch(' ', (0xC0 + (3)));
+[e ( _clcd_putch (2 , -> -> 32 `ui `uc -> + -> 192 `i -> 3 `i `uc ]
+"106
+[; ;set_time.c: 106:             if (blink == 100)
+[e $ ! == _blink -> -> 100 `i `ui 19  ]
+"107
+[; ;set_time.c: 107:             {
+{
+"108
+[; ;set_time.c: 108:                 blink = 0;
+[e = _blink -> -> 0 `i `ui ]
+"109
+[; ;set_time.c: 109:             }
+}
+[e :U 19 ]
+"110
+[; ;set_time.c: 110:         }
+}
+[e :U 18 ]
+"112
+[; ;set_time.c: 112:         clcd_putch(time[2], (0xC0 + (4)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 2 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 4 `i `uc ]
+"113
+[; ;set_time.c: 113:         clcd_putch(time[3], (0xC0 + (5)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 3 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 5 `i `uc ]
+"114
+[; ;set_time.c: 114:         clcd_putch(time[4], (0xC0 + (6)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 4 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 6 `i `uc ]
+"115
+[; ;set_time.c: 115:         clcd_putch(time[5], (0xC0 + (7)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 5 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 7 `i `uc ]
+"116
+[; ;set_time.c: 116:         clcd_putch(time[6], (0xC0 + (8)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 6 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 8 `i `uc ]
+"117
+[; ;set_time.c: 117:         clcd_putch(time[7], (0xC0 + (9)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 7 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 9 `i `uc ]
+"118
+[; ;set_time.c: 118:     }
+}
+[e :U 16 ]
+"120
+[; ;set_time.c: 120:     if (time_field == 1)
+[e $ ! == -> _time_field `i -> 1 `i 20  ]
+"121
+[; ;set_time.c: 121:     {
+{
+"123
+[; ;set_time.c: 123:         if (blink++ < 50)
+[e $ ! < ++ _blink -> -> 1 `i `ui -> -> 50 `i `ui 21  ]
+"124
+[; ;set_time.c: 124:         {
+{
+"125
+[; ;set_time.c: 125:             clcd_putch(time[3], (0xC0 + (5)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 3 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 5 `i `uc ]
+"126
+[; ;set_time.c: 126:             clcd_putch(time[4], (0xC0 + (6)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 4 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 6 `i `uc ]
+"127
+[; ;set_time.c: 127:         }
+}
+[e $U 22  ]
+"128
+[; ;set_time.c: 128:         else
+[e :U 21 ]
+"129
+[; ;set_time.c: 129:         {
+{
+"130
+[; ;set_time.c: 130:             clcd_putch(' ', (0xC0 + (5)));
+[e ( _clcd_putch (2 , -> -> 32 `ui `uc -> + -> 192 `i -> 5 `i `uc ]
+"131
+[; ;set_time.c: 131:             clcd_putch(' ', (0xC0 + (6)));
+[e ( _clcd_putch (2 , -> -> 32 `ui `uc -> + -> 192 `i -> 6 `i `uc ]
+"132
+[; ;set_time.c: 132:             if (blink == 100)
+[e $ ! == _blink -> -> 100 `i `ui 23  ]
+"133
+[; ;set_time.c: 133:             {
+{
+"134
+[; ;set_time.c: 134:                 blink = 0;
+[e = _blink -> -> 0 `i `ui ]
+"135
+[; ;set_time.c: 135:             }
+}
+[e :U 23 ]
+"136
+[; ;set_time.c: 136:         }
+}
+[e :U 22 ]
+"138
+[; ;set_time.c: 138:         clcd_putch(time[0], (0xC0 + (2)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 0 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 2 `i `uc ]
+"139
+[; ;set_time.c: 139:         clcd_putch(time[1], (0xC0 + (3)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 1 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 3 `i `uc ]
+"140
+[; ;set_time.c: 140:         clcd_putch(time[2], (0xC0 + (4)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 2 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 4 `i `uc ]
+"141
+[; ;set_time.c: 141:         clcd_putch(time[5], (0xC0 + (7)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 5 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 7 `i `uc ]
+"142
+[; ;set_time.c: 142:         clcd_putch(time[6], (0xC0 + (8)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 6 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 8 `i `uc ]
+"143
+[; ;set_time.c: 143:         clcd_putch(time[7], (0xC0 + (9)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 7 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 9 `i `uc ]
+"144
+[; ;set_time.c: 144:     }
+}
+[e :U 20 ]
+"146
+[; ;set_time.c: 146:     if (time_field == 2)
+[e $ ! == -> _time_field `i -> 2 `i 24  ]
+"147
+[; ;set_time.c: 147:     {
+{
+"149
+[; ;set_time.c: 149:         if (blink++ < 50)
+[e $ ! < ++ _blink -> -> 1 `i `ui -> -> 50 `i `ui 25  ]
+"150
+[; ;set_time.c: 150:         {
+{
+"151
+[; ;set_time.c: 151:             clcd_putch(time[6], (0xC0 + (8)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 6 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 8 `i `uc ]
+"152
+[; ;set_time.c: 152:             clcd_putch(time[7], (0xC0 + (9)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 7 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 9 `i `uc ]
+"153
+[; ;set_time.c: 153:         }
+}
+[e $U 26  ]
+"154
+[; ;set_time.c: 154:         else
+[e :U 25 ]
+"155
+[; ;set_time.c: 155:         {
+{
+"156
+[; ;set_time.c: 156:             clcd_putch(' ', (0xC0 + (8)));
+[e ( _clcd_putch (2 , -> -> 32 `ui `uc -> + -> 192 `i -> 8 `i `uc ]
+"157
+[; ;set_time.c: 157:             clcd_putch(' ', (0xC0 + (9)));
+[e ( _clcd_putch (2 , -> -> 32 `ui `uc -> + -> 192 `i -> 9 `i `uc ]
+"158
+[; ;set_time.c: 158:             if (blink == 100)
+[e $ ! == _blink -> -> 100 `i `ui 27  ]
+"159
+[; ;set_time.c: 159:             {
+{
+"160
+[; ;set_time.c: 160:                 blink = 0;
+[e = _blink -> -> 0 `i `ui ]
+"161
+[; ;set_time.c: 161:             }
+}
+[e :U 27 ]
+"162
+[; ;set_time.c: 162:         }
+}
+[e :U 26 ]
+"164
+[; ;set_time.c: 164:         clcd_putch(time[0], (0xC0 + (2)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 0 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 2 `i `uc ]
+"165
+[; ;set_time.c: 165:         clcd_putch(time[1], (0xC0 + (3)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 1 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 3 `i `uc ]
+"166
+[; ;set_time.c: 166:         clcd_putch(time[2], (0xC0 + (4)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 2 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 4 `i `uc ]
+"167
+[; ;set_time.c: 167:         clcd_putch(time[3], (0xC0 + (5)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 3 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 5 `i `uc ]
+"168
+[; ;set_time.c: 168:         clcd_putch(time[4], (0xC0 + (6)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 4 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 6 `i `uc ]
+"169
+[; ;set_time.c: 169:         clcd_putch(time[5], (0xC0 + (7)));
+[e ( _clcd_putch (2 , *U + &U _time * -> -> -> 5 `i `ui `ux -> -> # *U &U _time `ui `ux -> + -> 192 `i -> 7 `i `uc ]
+"170
+[; ;set_time.c: 170:     }
+}
+[e :U 24 ]
+"173
+[; ;set_time.c: 173:     clock_reg[0] = ((time[0] - '0') << 4) | (time[1] - '0');
+[e = *U + &U _clock_reg * -> -> -> 0 `i `ui `ux -> -> # *U &U _clock_reg `ui `ux -> | << - -> *U + &U _time * -> -> -> 0 `i `ui `ux -> -> # *U &U _time `ui `ux `ui -> 48 `ui -> 4 `i - -> *U + &U _time * -> -> -> 1 `i `ui `ux -> -> # *U &U _time `ui `ux `ui -> 48 `ui `uc ]
+"174
+[; ;set_time.c: 174:     clock_reg[1] = ((time[3] - '0') << 4) | (time[4] - '0');
+[e = *U + &U _clock_reg * -> -> -> 1 `i `ui `ux -> -> # *U &U _clock_reg `ui `ux -> | << - -> *U + &U _time * -> -> -> 3 `i `ui `ux -> -> # *U &U _time `ui `ux `ui -> 48 `ui -> 4 `i - -> *U + &U _time * -> -> -> 4 `i `ui `ux -> -> # *U &U _time `ui `ux `ui -> 48 `ui `uc ]
+"175
+[; ;set_time.c: 175:     clock_reg[2] = ((time[6] - '0') << 4) | (time[7] - '0');
+[e = *U + &U _clock_reg * -> -> -> 2 `i `ui `ux -> -> # *U &U _clock_reg `ui `ux -> | << - -> *U + &U _time * -> -> -> 6 `i `ui `ux -> -> # *U &U _time `ui `ux `ui -> 48 `ui -> 4 `i - -> *U + &U _time * -> -> -> 7 `i `ui `ux -> -> # *U &U _time `ui `ux `ui -> 48 `ui `uc ]
+"178
+[; ;set_time.c: 178:     if(key == 1)
+[e $ ! == -> _key `i -> 1 `i 28  ]
+"179
+[; ;set_time.c: 179:     {
+{
+"180
+[; ;set_time.c: 180:         write_ds1307(0x02, clock_reg[0]);
+[e ( _write_ds1307 (2 , -> -> 2 `i `uc *U + &U _clock_reg * -> -> -> 0 `i `ui `ux -> -> # *U &U _clock_reg `ui `ux ]
+"181
+[; ;set_time.c: 181:         write_ds1307(0x01, clock_reg[1]);
+[e ( _write_ds1307 (2 , -> -> 1 `i `uc *U + &U _clock_reg * -> -> -> 1 `i `ui `ux -> -> # *U &U _clock_reg `ui `ux ]
+"182
+[; ;set_time.c: 182:         write_ds1307(0x00, clock_reg[2]);
+[e ( _write_ds1307 (2 , -> -> 0 `i `uc *U + &U _clock_reg * -> -> -> 2 `i `ui `ux -> -> # *U &U _clock_reg `ui `ux ]
+"183
+[; ;set_time.c: 183:         clcd_write(0x01, 0);
+[e ( _clcd_write (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"184
+[; ;set_time.c: 184:         once2 = 0;
+[e = _once2 -> 0 `i ]
+"185
+[; ;set_time.c: 185:         count = 0;
+[e = _count -> 0 `i ]
+"186
+[; ;set_time.c: 186:         arrow = 0;
+[e = _arrow -> 0 `i ]
+"187
+[; ;set_time.c: 187:         flag_event = 1;
+[e = _flag_event -> 1 `i ]
+"188
+[; ;set_time.c: 188:     }
+}
+[e :U 28 ]
+"191
+[; ;set_time.c: 191:     if (key == 2)
+[e $ ! == -> _key `i -> 2 `i 29  ]
+"192
+[; ;set_time.c: 192:     {
+{
+"193
+[; ;set_time.c: 193:         clcd_write(0x01, 0);
+[e ( _clcd_write (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"194
+[; ;set_time.c: 194:         once2 = 0;
+[e = _once2 -> 0 `i ]
+"195
+[; ;set_time.c: 195:         count = 0;
+[e = _count -> 0 `i ]
+"196
+[; ;set_time.c: 196:         arrow = 0;
+[e = _arrow -> 0 `i ]
+"197
+[; ;set_time.c: 197:         flag_event = 1;
+[e = _flag_event -> 1 `i ]
+"198
+[; ;set_time.c: 198:     }
+}
+[e :U 29 ]
+"200
+[; ;set_time.c: 200: }
+[e :UE 1 ]
+}
+[a 1C 72 82 58 77 78 58 83 67 0 ]
